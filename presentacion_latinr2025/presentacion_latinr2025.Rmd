@@ -1,0 +1,98 @@
+---
+type: oral   # List of types is available using latinr_types()
+lang: spanish
+year: '`r format(Sys.Date(), "%Y")`' 
+title: "Datos públicos, software libre y procesos sostenibles: el caso del monitoreo de transparencia en Argentina"
+authors:
+  - first_name: Pablo Tiscornia
+    last_name: Autor
+    email: pablotiscornia@estacion-r.com   # One author's email has to match the email registered in EasyChair.
+    country: ar  # List of countries available using latinr::latinr_countries()
+    affiliation: "Estación R"
+    url: "https://estacion-r.com/"  # Optional 
+    corresponding: true
+  - first_name: Luciana 
+    last_name: Carpinacci
+    email: CarpinacciL@aaip.gob.ar
+    country: ar
+    affiliation: ["Agencia de Acceso a la Información Pública", "Dirección Nacional de Evaluación de Políticas de Transparencia", "Director de Evaluación y Participación Ciudadana"]
+    corresponding: false
+  - first_name: Emiliano
+    last_name: Arena
+    email: ArenaE@aaip.gob.ar
+    country: ar
+    affiliation: ["Agencia de Acceso a la Información Pública", "Dirección Nacional de Evaluación de Políticas de Transparencia", "Director de Evaluación y Participación Ciudadana"]
+    corresponding: false
+  - first_name: Catalina
+    last_name: Byrne
+    email: ByrneC@aaip.gob.ar
+    country: ar
+    affiliation: ["Agencia de Acceso a la Información Pública", "Dirección Nacional de Evaluación de Políticas de Transparencia", "Director de Evaluación y Participación Ciudadana"]
+    corresponding: false
+keywords: 
+  - "Datos abiertos"
+  - "rstats"
+  - "Índice de Transparencia"
+  - "Software libre"
+  - "Estado abierto"
+abstract: |
+  "En esta presentación se expone una experiencia de innovación pública en Argentina, fruto de la colaboración entre Estación R y la Agencia de Acceso a la Información Pública (AAIP). Se automatizó el Índice de Transparencia, pasando de la generación manual de más de 200 informes a un pipeline sostenible construido en R. El sistema garantiza actualizaciones periódicas, reproducibilidad y mayor cobertura de monitoreo."
+bibliography: latinr_bibliography.bib
+biblio-style: apalike-es   
+output: 
+    latinr::latinr_article:
+      keep_tex: false
+      anonymise: true
+params: 
+  check_is_error: FALSE
+---
+
+
+```{r submission-checks, echo=FALSE, warning=TRUE}
+# Runs some basic checks in metadata. To disable, set check_is_error to FALSE
+latinr::latinr_checks(rmarkdown::metadata, params$check_is_error)
+```
+
+## Introducción
+
+La Agencia de Acceso a la Información Pública (AAIP) de Argentina es la institución responsable de garantizar la transparencia activa y la rendición de cuentas de más de 200 organismos públicos. En conjunto con Estación R, se diseñó e implementó un sistema automatizado en R para calcular el Índice de Transparencia y generar reportes personalizados para cada institución, reemplazando procesos manuales y repetitivos por un flujo reproducible, sostenible y basado en software libre.
+
+## Objetivos del proyecto
+
+- Validar y limpiar automáticamente los datos recolectados del relevamiento.
+
+- Calcular el índice completo con trazabilidad y transparencia.
+
+- Generar más de 200 reportes en formato PDF personalizados y listos para ser enviados a los organismos.
+
+- Documentar todo el proceso en un proyecto de RStudio versionado en GitLab.
+
+- Capacitar al equipo técnico de la AAIP para garantizar la sostenibilidad del flujo de trabajo.
+
+- Brindar autonomía para que el equipo pueda mantener y mejorar la herramienta en el futuro.
+
+
+## Metodología y herramientas
+
+La construcción del sistema requirió pensar en un flujo de trabajo automatizado pero, al mismo tiempo, lo suficientemente flexible para adaptarse a las particularidades de cada institución evaluada. La solución se diseñó íntegramente en R, partiendo desde la importación de planillas en formato CSV hasta la producción de informes en formato PDF personalizados. El uso del paquete de paquetes _tidyverse_ fue la columna vertebral para transformar y analizar los datos, mientras que paquetes como _readxl_ y _janitor_ facilitaron la limpieza inicial y garantizaron consistencia en la base.
+
+Un aspecto clave fue la generación de reportes claros y legibles. Para ello se recurrió a _ggplot2_ y _gt_, que permitieron combinar gráficos comparativos y tablas estilizadas en un formato uniforme y comprensible. A su vez, glue fue fundamental para personalizar automáticamente más de 200 documentos, asegurando que cada organismo recibiera resultados adaptados a su realidad. La integración con _googlesheets4_ y _googledrive_ añadió fluidez al trabajo colaborativo, evitando pasos manuales y centralizando la gestión de insumos en la nube. Finalmente, todo el flujo quedó documentado y versionado en GitLab, con rutas relativas gestionadas por here, lo que hizo posible su reproducción en cualquier entorno de trabajo.
+
+
+## Resultados
+
+El nuevo sistema transformó radicalmente el proceso de cálculo y comunicación del Índice de Transparencia. La automatización permitió reducir a unas pocas horas lo que antes demandaba semanas de esfuerzo manual, eliminando errores y logrando uniformidad en la calidad de los informes. Cada institución recibe hoy un reporte con visualizaciones intuitivas —barras comparativas, promedios nacionales y tablas resumen— que permiten interpretar resultados de un vistazo y facilitan la toma de decisiones internas.
+
+Un resultado igualmente relevante fue la transferencia de capacidades al equipo de la AAIP. Más allá de entregar una herramienta funcional, el proyecto incluyó capacitación técnica específica en R y en prácticas reproducibles, lo que otorgó autonomía plena a la Dirección Nacional de Evaluación de la Política de Transparencia. El equipo ahora cuenta con los conocimientos y la infraestructura necesaria para mantener y perfeccionar el sistema, asegurando que no dependa de terceros para su continuidad.
+
+```{r echo=FALSE, out.width="50%", fig.align='center'}
+knitr::include_graphics("portada-Informe Trimestral.jpg")
+```
+
+## Impacto
+
+El impacto del proyecto trasciende lo técnico. La AAIP pasó de depender de procesos manuales y fragmentados a operar con un sistema sostenible, transparente y fácilmente escalable. Esto fortalece la rendición de cuentas institucional y genera incentivos para la mejora continua de las políticas de transparencia en el Estado.
+
+Al basarse en software libre y datos públicos, la iniciativa refuerza el compromiso con una gestión abierta y colaborativa, en línea con los principios de gobierno abierto. Además, constituye un ejemplo replicable para otras agencias estatales que enfrentan desafíos similares de procesamiento de información y reporte masivo.
+
+En síntesis, el proyecto demuestra que R puede ser una herramienta estratégica en el servicio público, no solo para análisis de datos, sino también para modernizar procesos críticos de gestión, aumentar la eficiencia y, sobre todo, consolidar la confianza ciudadana a través de mayor transparencia.
